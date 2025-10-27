@@ -45,9 +45,10 @@ services:
       UVICORN_PORT: 8000
     ports:
       - "8000:8000"
+    working_dir: /app
     volumes:
-      - ./backend/app:/app/app
-    command: ["sh", "-c", "uvicorn app.main:app --host ${UVICORN_HOST} --port ${UVICORN_PORT} --reload"]
+    - ./backend/app:/app/app
+    command: sh -c 'uvicorn app.main:app --host "$UVICORN_HOST" --port "$UVICORN_PORT" --reload --workers 1'
 
   frontend:
     build: ./frontend
