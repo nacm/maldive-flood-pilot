@@ -2,6 +2,7 @@ FROM node:20-bullseye
 
 WORKDIR /usr/src/app
 COPY package.json /usr/src/app/
+COPY package.json package-lock.json /usr/src/app/
 RUN npm ci
 
 COPY . /usr/src/app
